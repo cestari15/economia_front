@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+  <title>Login de Cliente</title>
+  <!-- CSS -->
+  <link href="assets/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="assets/css/animate.css" rel="stylesheet"/>
+  <link href="assets/css/icons.css" rel="stylesheet"/>
+  <link href="assets/css/app-style.css" rel="stylesheet"/>
+  <!-- jQuery -->
+  <script src="assets/js/jquery.min.js"></script>
+</head>
+
+<body class="bg-theme bg-theme1">
+
+<div class="card card-authentication1 mx-auto my-5">
+  <div class="card-body">
+    <div class="card-content p-2">
+      <div class="text-center">
+        <img src="assets/images/logo-icon.png" alt="logo icon">
+      </div>
+      <div class="card-title text-uppercase text-center py-3">Entre com</div>
+
+      <!-- Formulário -->
+      <form id="form-login">
+        <div class="form-group">
+          <label for="nome" class="sr-only">Nome</label>
+          <div class="position-relative has-icon-right">
+            <input type="text" id="nome" name="nome" class="form-control input-shadow" placeholder="Entre com seu nome" required>
+            <div class="form-control-position"><i class="icon-user"></i></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="sr-only">Senha</label>
+          <div class="position-relative has-icon-right">
+            <input type="password" id="password" name="password" class="form-control input-shadow" placeholder="Entre com a sua senha" required>
+            <div class="form-control-position"><i class="icon-lock"></i></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-6">
+            <div class="icheck-material-white">
+              <input type="checkbox" id="user-checkbox"/>
+              <label for="user-checkbox">Lembre-se</label>
+            </div>
+          </div>
+          <div class="form-group col-6 text-right">
+            <a href="reset-password.html">Esqueceu a senha?</a>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-light btn-block">Entrar</button>
+      </form>
+
+      <div class="text-center mt-3">Ou entre com</div>
+      <div class="form-row mt-4">
+        <div class="form-group mb-0 col-6">
+          <button type="button" class="btn btn-light btn-block"><i class="fa fa-facebook-square"></i> Facebook</button>
+        </div>
+        <div class="form-group mb-0 col-6 text-right">
+          <button type="button" class="btn btn-light btn-block"><i class="fa fa-twitter-square"></i> Twitter</button>
+        </div>
+      </div>
+
+      <div class="card-footer text-center py-3">
+        <p class="text-warning mb-0">Não tem conta? <a href="register.html"> Cadastre-se</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JS Bootstrap -->
+<script src="assets/js/popper.min.js"></script>
+<script src="assets/js/bootstrap.min.js"></script>
+<script src="assets/js/sidebar-menu.js"></script>
+<script src="assets/js/app-script.js"></script>
+
+<!-- AJAX para login -->
+<script>
+$(document).ready(function() {
+  $('#form-login').on('submit', function(e) {
+    e.preventDefault();
+
+    let dados = {
+      nome: $('#nome').val(),
+      password: $('#password').val()
+    };
+
+    $.ajax({
+      url: 'http://localhost:8000/api/login', // ajuste sua rota
+      type: 'POST',
+      data: JSON.stringify(dados),
+      contentType: 'application/json',
+      success: function(response) {
+        alert(response.message || 'Login realizado com sucesso!');
+        // Redireciona para dashboard ou página principal
+        window.location.href = 'dashboard.html';
+      },
+      error: function(err) {
+        alert(err.responseJSON?.message || 'Erro ao fazer login.');
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>
